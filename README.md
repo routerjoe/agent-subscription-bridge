@@ -11,7 +11,7 @@ your agent  ──question + key──▶  bridge  ──▶  unmodified Claude 
 
 ## Special thanks
 
-**This was Steve Wasko's idea**, and he helped me create it.
+**This was Steve Wasko's idea.** I was struggling with how to put the plans I was already paying for to work for my agents. Steve had already solved it, and he gave me an outline of how he did it. I handed that outline to Claude, and Claude built this version.
 
 ## Why you might want it
 
