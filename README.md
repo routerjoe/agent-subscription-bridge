@@ -1,6 +1,8 @@
-# second-opinion-bridge
+# agent-subscription-bridge
 
-Let your AI agent ask Claude for a second opinion, using the Claude plan you already pay for.
+**You already pay for Claude. Put that plan to work for your AI agents.**
+
+Use Claude as an agent's main model, as a second opinion when it's stuck, or both.
 
 It's one small Python file that sits in front of [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's own command-line tool. Your agent sends a question in the common OpenAI chat format. The bridge asks Claude Code once, with every tool switched off, and sends back the answer.
 
@@ -13,11 +15,17 @@ your agent  ──question + key──▶  bridge  ──▶  unmodified Claude 
 
 **This was Steve Wasko's idea.** I was struggling with how to put the plans I was already paying for to work for my agents. Steve had already solved it, and he gave me an outline of how he did it. I handed that outline to Claude, and Claude built this version.
 
-## Why you might want it
+## Two ways to use it
 
-- **Your main agent runs on another model** and sometimes gets stuck. A different model catches different mistakes.
-- **You already pay for a Claude plan** and want to use it for your own agent.
-- **You want limits the agent can't talk its way around.** The daily cap lives in the bridge, not in a prompt.
+| | Main model | Second opinion |
+|---|---|---|
+| **What it is** | Claude answers every request the agent makes | Another model does the work and asks Claude when it's stuck |
+| **Good for** | Writing, summarizing, sorting, planning, answering questions | Agents that run commands or use other tools |
+| **Daily cap** | Raise it to fit the job | The default of 10 is a good start |
+
+The bridge returns text and doesn't pass tool calls, which is why the second column exists. **[Use cases](wiki/Use-Cases.md)** has the steps for each one.
+
+Either way, the daily cap lives in the bridge, not in a prompt, so an agent can't talk its way around it.
 
 ## Before you start
 
@@ -32,8 +40,8 @@ This project isn't made or endorsed by Anthropic.
 **1. Get the code and make a key.** The key is a long password that your agent has to show (a "bearer token").
 
 ```sh
-git clone https://github.com/routerjoe/second-opinion-bridge.git
-cd second-opinion-bridge
+git clone https://github.com/routerjoe/agent-subscription-bridge.git
+cd agent-subscription-bridge
 mkdir -m 700 secrets
 openssl rand -hex 32 > secrets/bridge.key
 chmod 644 secrets/bridge.key   # the container has to read it; the folder keeps other users out
@@ -85,7 +93,7 @@ Put these in a `.env` file next to `compose.yml`.
 
 | Setting | Default | What it does |
 |---|---|---|
-| `DAILY_LIMIT` | `10` | Questions per day, counted in UTC. `0` turns the cap off. A restart resets the count. |
+| `DAILY_LIMIT` | `10` | Questions per day, counted in UTC. Raise it if Claude is your main model. `0` turns the cap off. A restart resets the count. |
 | `MAX_CONCURRENCY` | `2` | Questions at the same time |
 | `CLAUDE_TIMEOUT` | `300` | Seconds to wait for an answer |
 
@@ -100,6 +108,7 @@ The rest are at the top of [`bridge.py`](bridge.py).
 
 ## Learn more
 
+- [Use cases: main model and second opinion](wiki/Use-Cases.md)
 - [How it works](wiki/How-It-Works.md)
 - [Connect your agent](wiki/Connect-Your-Agent.md)
 - [Troubleshooting](wiki/Troubleshooting.md)

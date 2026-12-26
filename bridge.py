@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""second-opinion-bridge: a small, OpenAI-compatible endpoint in front of the unmodified Claude Code CLI.
+"""agent-subscription-bridge: a small, OpenAI-compatible endpoint in front of the unmodified Claude Code CLI.
 
 An agent sends a question in the common "chat completions" format. The bridge runs `claude -p` once, with every
 built-in tool switched off, in an empty folder that is deleted afterwards, and returns the answer.
@@ -188,7 +188,7 @@ def ask_claude(prompt, model):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "second-opinion-bridge/1"
+    server_version = "agent-subscription-bridge/1"
     protocol_version = "HTTP/1.1"
     timeout = 60
 

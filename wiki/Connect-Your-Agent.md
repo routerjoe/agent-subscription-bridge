@@ -42,6 +42,6 @@ print(answer.choices[0].message.content)
 
 The OpenAI library retries a 429 on its own. Pass `max_retries=0` if you'd rather go straight to your backup model.
 
-## Use it as a second opinion
+## Main model or second opinion?
 
-This works best as something your agent asks when it's stuck, not as the model behind every step. Tell your agent when to ask, for example: "If the same fix has failed twice, describe the problem to the second opinion and compare its answer with yours before you act."
+The connection is the same. What changes is when your agent calls it. See [Two ways to use it](Use-Cases.md).
