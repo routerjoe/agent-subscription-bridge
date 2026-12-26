@@ -1,0 +1,35 @@
+# Copies wiki/ to the GitHub wiki. The wiki needs one page, saved by hand, before the first run.
+name: wiki
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**", ".github/workflows/wiki.yml"]
+  gollum:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: wiki
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the pages
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          URL="https://github.com/$GITHUB_REPOSITORY.wiki.git"
+          if ! git -c http.extraheader="$AUTH" clone -q "$URL" out; then
+            echo "::notice::The wiki has no pages yet. Save one page by hand and this will run again."
+            exit 0
+          fi
+          cp wiki/*.md out/
+          sed -i -E 's/\]\(([A-Za-z-]+)\.md\)/](\1)/g' out/*.md   # wiki links have no .md
+          cd out
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Update from wiki/"
+          git -c http.extraheader="$AUTH" push -q
