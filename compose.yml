@@ -1,0 +1,27 @@
+name: second-opinion-bridge
+services:
+  bridge:
+    build: .
+    restart: unless-stopped
+    environment:
+      DAILY_LIMIT: ${DAILY_LIMIT:-10}
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-2}
+      CLAUDE_TIMEOUT: ${CLAUDE_TIMEOUT:-300}
+    ports:
+      - "127.0.0.1:7731:7731"   # this machine only
+    volumes:
+      - claude-home:/home/bridge   # your sign-in lives here; treat it like a password
+      - ./secrets/bridge.key:/run/bridge.key:ro
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 1g
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:7731/healthz', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+volumes:
+  claude-home:
