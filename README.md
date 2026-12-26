@@ -13,7 +13,7 @@ your agent  ──question + key──▶  bridge  ──▶  unmodified Claude 
 
 ## Special thanks
 
-**This was Steve Wasko's idea.** I was struggling with how to put the plans I was already paying for to work for my agents. Steve had already solved it, and he gave me an outline of how he did it. I handed that outline to Claude, and Claude built this version.
+**This was Steve Wasko's idea ([@sjwasko](https://github.com/sjwasko)).** I was struggling with how to put the plans I was already paying for to work for my agents. Steve had already solved it, and he gave me an outline of how he did it. I handed that outline to Claude, and Claude built this version.
 
 ## Two ways to use it
 
@@ -124,6 +124,12 @@ python3 -m unittest discover -s tests
 ```
 
 They need Python 3.11 or newer. Issues and pull requests are welcome.
+
+## Contributors
+
+- **Steve Wasko** ([@sjwasko](https://github.com/sjwasko)): the original idea, and the outline this was built from
+- **Joe Nolan** ([@routerjoe](https://github.com/routerjoe)): brought the idea into his own setup, and maintains this project
+- **Claude**: wrote the code and the docs, working from Steve's outline and Joe's direction
 
 ## License
 

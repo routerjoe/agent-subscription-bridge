@@ -9,4 +9,4 @@ A small bridge that puts the Claude plan you already pay for to work for your AI
 
 To install it, follow the [README](https://github.com/routerjoe/agent-subscription-bridge#set-it-up).
 
-**Special thanks to Steve Wasko.** The idea is his. He had already done this for himself and shared an outline of how, and this version was built from it.
+**Special thanks to Steve Wasko ([@sjwasko](https://github.com/sjwasko)).** The idea is his. He had already done this for himself and shared an outline of how, and this version was built from it.
